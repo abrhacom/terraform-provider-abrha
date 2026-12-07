@@ -52,6 +52,7 @@ func flattenRegion(rawRegion, meta interface{}, extra map[string]interface{}) (m
 	flattenedRegion["slug"] = region.Slug
 	flattenedRegion["name"] = region.Name
 	flattenedRegion["available"] = region.Available
+	flattenedRegion["network_port_speed"] = region.NetworkPortSpeed
 
 	sizesSet := schema.NewSet(schema.HashString, []interface{}{})
 	for _, size := range region.Sizes {

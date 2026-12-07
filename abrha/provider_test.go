@@ -65,8 +65,8 @@ func TestURLDefault(t *testing.T) {
 	}
 
 	client := meta.(*config.CombinedConfig).GoApiAbrhaClient()
-	if client.BaseURL.String() != "https://my.abrha.net/cserver/api" {
-		t.Fatalf("Expected %s, got %s", "https://my.abrha.net/cserver/api", client.BaseURL.String())
+	if client.BaseURL.String() != "https://my.parspack.com/cserver/" {
+		t.Fatalf("Expected %s, got %s", "https://my.parspack.com/cserver/", client.BaseURL.String())
 	}
 }
 

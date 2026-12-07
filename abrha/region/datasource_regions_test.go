@@ -72,6 +72,11 @@ data "abrha_regions" "filtered" {
 							if _, ok := is.Attributes[key]; !ok {
 								return fmt.Errorf("missing key in instance state for %s in %s", key, "data.abrha_regions.all")
 							}
+
+							speed := is.Attributes[fmt.Sprintf("regions.%d.network_port_speed", i)]
+							if speed != "1g" && speed != "10g" && speed != "1g_10g" {
+								return fmt.Errorf("unexpected network_port_speed %q for region %d", speed, i)
+							}
 						}
 
 						return nil

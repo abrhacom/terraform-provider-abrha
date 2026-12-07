@@ -112,6 +112,10 @@ func vmSchema() map[string]*schema.Schema {
 			Type:        schema.TypeString,
 			Description: "UUID of the VPC in which the Vm is located",
 		},
+		"network_port_speed": {
+			Type:        schema.TypeString,
+			Description: "the network port speed of the Vm, either 1g or 10g. Defaults to 1g",
+		},
 	}
 }
 
@@ -166,20 +170,21 @@ func flattenAbrhaVm(rawVm, meta interface{}, extra map[string]interface{}) (map[
 	vm := rawVm.(goApiAbrha.Vm)
 
 	flattenedVm := map[string]interface{}{
-		"id":            vm.ID,
-		"name":          vm.Name,
-		"urn":           vm.URN(),
-		"region":        vm.Region.Slug,
-		"size":          vm.Size.Slug,
-		"price_hourly":  vm.Size.PriceHourly,
-		"price_monthly": vm.Size.PriceMonthly,
-		"disk":          vm.Disk,
-		"vcpus":         vm.Vcpus,
-		"memory":        vm.Memory,
-		"status":        vm.Status,
-		"locked":        vm.Locked,
-		"created_at":    vm.Created,
-		"vpc_uuid":      vm.VPCUUID,
+		"id":                 vm.ID,
+		"name":               vm.Name,
+		"urn":                vm.URN(),
+		"region":             vm.Region.Slug,
+		"size":               vm.Size.Slug,
+		"price_hourly":       vm.Size.PriceHourly,
+		"price_monthly":      vm.Size.PriceMonthly,
+		"disk":               vm.Disk,
+		"vcpus":              vm.Vcpus,
+		"memory":             vm.Memory,
+		"status":             vm.Status,
+		"locked":             vm.Locked,
+		"created_at":         vm.Created,
+		"vpc_uuid":           vm.VPCUUID,
+		"network_port_speed": vm.NetworkPortSpeed,
 	}
 
 	if vm.Image.Slug == "" {

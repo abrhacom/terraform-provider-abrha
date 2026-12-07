@@ -50,6 +50,10 @@ func DataSourceAbrhaSizes() *schema.Resource {
 				Elem:        &schema.Schema{Type: schema.TypeString},
 				Description: "List of region slugs where Vms can be created in this size.",
 			},
+			"network_port_speed": {
+				Type:        schema.TypeString,
+				Description: "The network port speed of Vms created with this size. Valid values are 1g, 10g, and 1g_10g.",
+			},
 		},
 		ResultAttributeName: "sizes",
 		FlattenRecord:       flattenAbrhaSize,
@@ -106,6 +110,7 @@ func flattenAbrhaSize(size, meta interface{}, extra map[string]interface{}) (map
 	flattenedSize["memory"] = s.Memory
 	flattenedSize["vcpus"] = s.Vcpus
 	flattenedSize["disk"] = s.Disk
+	flattenedSize["network_port_speed"] = s.NetworkPortSpeed
 
 	flattenedRegions := schema.NewSet(schema.HashString, []interface{}{})
 	for _, r := range s.Regions {

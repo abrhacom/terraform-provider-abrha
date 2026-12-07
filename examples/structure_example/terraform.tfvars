@@ -1,3 +1,3 @@
 ssh_private_key_path = "./id_rsa"
-api_endpoint = "https://my.abrha.net/cserver/api"
+api_endpoint = "https://my.parspack.com/cserver/"
 token = ""

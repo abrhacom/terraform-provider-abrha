@@ -7,7 +7,7 @@ import (
 
 // RegionsService is an interface for interfacing with the regions
 // endpoints of the Abrha API
-// See: https://docs.parspack.com/reference/api/cloud-server/#tag/Regions
+// See: https://docs.parspack.com/reference/api/#tag/Regions
 type RegionsService interface {
 	List(context.Context, *ListOptions) ([]Region, *Response, error)
 }
@@ -22,11 +22,12 @@ var _ RegionsService = &RegionsServiceOp{}
 
 // Region represents a Abrha Region
 type Region struct {
-	Slug      string   `json:"slug,omitempty"`
-	Name      string   `json:"name,omitempty"`
-	Sizes     []string `json:"sizes,omitempty"`
-	Available bool     `json:"available,omitempty"`
-	Features  []string `json:"features,omitempty"`
+	Slug             string   `json:"slug,omitempty"`
+	Name             string   `json:"name,omitempty"`
+	Sizes            []string `json:"sizes,omitempty"`
+	Available        bool     `json:"available,omitempty"`
+	Features         []string `json:"features,omitempty"`
+	NetworkPortSpeed string   `json:"network_port_speed,omitempty"`
 }
 
 type regionsRoot struct {

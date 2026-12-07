@@ -31,3 +31,4 @@ output "region_name" {
 * `available` -	A boolean value that represents whether new Vms can be created in this region.
 * `sizes` - A set of identifying slugs for the Vm sizes available in this region.
 * `features` - A set of features available in this region.
+* `network_port_speed` - The network port speed supported in this region. Valid values are `1g`, `10g`, and `1g_10g`.

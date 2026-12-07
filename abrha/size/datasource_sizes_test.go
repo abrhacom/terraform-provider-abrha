@@ -63,6 +63,13 @@ func testAccCheckDataSourceAbrhaSizesExist(n string) resource.TestCheckFunc {
 			return fmt.Errorf("No abrha sizes retrieved")
 		}
 
+		for i := 0; i < total; i++ {
+			speed := rs.Primary.Attributes[fmt.Sprintf("sizes.%d.network_port_speed", i)]
+			if speed != "1g" && speed != "10g" && speed != "1g_10g" {
+				return fmt.Errorf("unexpected network_port_speed %q for size %d", speed, i)
+			}
+		}
+
 		return nil
 	}
 }

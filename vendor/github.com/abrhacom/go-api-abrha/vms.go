@@ -14,7 +14,7 @@ var errNoNetworks = errors.New("no networks have been defined")
 
 // VmsService is an interface for interfacing with the Vm
 // endpoints of the Abrha API
-// See: https://docs.parspack.com/reference/api/cloud-server/#tag/VMs
+// See: https://docs.parspack.com/reference/api/#tag/VMs
 type VmsService interface {
 	List(context.Context, *ListOptions) ([]Vm, *Response, error)
 	ListWithGPUs(context.Context, *ListOptions) ([]Vm, *Response, error)
@@ -61,6 +61,7 @@ type Vm struct {
 	Locked           bool          `json:"locked,bool,omitempty"`
 	Status           string        `json:"status,omitempty"`
 	Networks         *Networks     `json:"networks,omitempty"`
+	NetworkPortSpeed string        `json:"network_port_speed,omitempty"`
 	Created          string        `json:"created_at,omitempty"`
 	Kernel           *Kernel       `json:"kernel,omitempty"`
 	Tags             []string      `json:"tags,omitempty"`
@@ -234,6 +235,7 @@ type VmCreateRequest struct {
 	Volumes           []VmCreateVolume       `json:"volumes,omitempty"`
 	Tags              []string               `json:"tags"`
 	VPCUUID           string                 `json:"vpc_uuid,omitempty"`
+	NetworkPortSpeed  string                 `json:"network_port_speed,omitempty"`
 	WithVmAgent       *bool                  `json:"with_vm_agent,omitempty"`
 	BackupPolicy      *VmBackupPolicyRequest `json:"backup_policy,omitempty"`
 }
@@ -252,6 +254,7 @@ type VmMultiCreateRequest struct {
 	UserData          string                 `json:"user_data,omitempty"`
 	Tags              []string               `json:"tags"`
 	VPCUUID           string                 `json:"vpc_uuid,omitempty"`
+	NetworkPortSpeed  string                 `json:"network_port_speed,omitempty"`
 	WithVmAgent       *bool                  `json:"with_vm_agent,omitempty"`
 	BackupPolicy      *VmBackupPolicyRequest `json:"backup_policy,omitempty"`
 }

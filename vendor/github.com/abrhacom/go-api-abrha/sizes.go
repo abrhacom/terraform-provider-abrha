@@ -7,7 +7,7 @@ import (
 
 // SizesService is an interface for interfacing with the size
 // endpoints of the Abrha API
-// See: https://docs.parspack.com/reference/api/cloud-server/#tag/Sizes
+// See: https://docs.parspack.com/reference/api/#tag/Sizes
 type SizesService interface {
 	List(context.Context, *ListOptions) ([]Size, *Response, error)
 }
@@ -22,18 +22,19 @@ var _ SizesService = &SizesServiceOp{}
 
 // Size represents a Abrha Size
 type Size struct {
-	Slug         string     `json:"slug,omitempty"`
-	Memory       int        `json:"memory,omitempty"`
-	Vcpus        int        `json:"vcpus,omitempty"`
-	Disk         int        `json:"disk,omitempty"`
-	PriceMonthly float64    `json:"price_monthly,omitempty"`
-	PriceHourly  float64    `json:"price_hourly,omitempty"`
-	Regions      []string   `json:"regions,omitempty"`
-	Available    bool       `json:"available,omitempty"`
-	Transfer     float64    `json:"transfer,omitempty"`
-	Description  string     `json:"description,omitempty"`
-	GPUInfo      *GPUInfo   `json:"gpu_info,omitempty"`
-	DiskInfo     []DiskInfo `json:"disk_info,omitempty"`
+	Slug             string     `json:"slug,omitempty"`
+	Memory           int        `json:"memory,omitempty"`
+	Vcpus            int        `json:"vcpus,omitempty"`
+	Disk             int        `json:"disk,omitempty"`
+	PriceMonthly     float64    `json:"price_monthly,omitempty"`
+	PriceHourly      float64    `json:"price_hourly,omitempty"`
+	Regions          []string   `json:"regions,omitempty"`
+	Available        bool       `json:"available,omitempty"`
+	Transfer         float64    `json:"transfer,omitempty"`
+	Description      string     `json:"description,omitempty"`
+	NetworkPortSpeed string     `json:"network_port_speed,omitempty"`
+	GPUInfo          *GPUInfo   `json:"gpu_info,omitempty"`
+	DiskInfo         []DiskInfo `json:"disk_info,omitempty"`
 }
 
 // DiskInfo containing information about the disks available to Vms created

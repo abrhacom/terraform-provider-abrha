@@ -54,3 +54,4 @@ The following attributes are exported:
 * `backups` - Whether backups are enabled.
 * `private_networking` - Whether private networks are enabled.
 * `vpc_uuid` - The ID of the VPC where the Vm is located.
+* `network_port_speed` - The network port speed of the Vm. Valid values are `1g` and `10g`. Defaults to `1g`.

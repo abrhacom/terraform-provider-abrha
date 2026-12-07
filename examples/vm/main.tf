@@ -51,7 +51,12 @@ data "abrha_sizes" "selectedSize" {
   }
   filter {
     key      = "disk"
-    values   = ["40"]
+    values   = ["100"]
+  }
+  filter {
+    key      = "slug"
+    values   = ["Linux"]
+    match_by = "substring"
   }
   sort {
     key       = "price_monthly"
@@ -60,7 +65,7 @@ data "abrha_sizes" "selectedSize" {
 }
 
 resource "abrha_ssh_key" "default" {
-  name       = "AbrahSshExample"
+  name       = "Terraform Example"
   public_key = file(var.ssh_public_key_path)
 }
 
