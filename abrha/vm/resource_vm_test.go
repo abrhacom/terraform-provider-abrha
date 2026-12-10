@@ -388,6 +388,27 @@ func TestAccAbrhaVm_UpdatePrivateNetworkingIpv6(t *testing.T) {
 	})
 }
 
+func TestAccAbrhaVm_NetworkPortSpeed(t *testing.T) {
+	var vm goApiAbrha.Vm
+	name := acceptance.RandomTestName()
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck:          func() { acceptance.TestAccPreCheck(t) },
+		ProviderFactories: acceptance.TestAccProviderFactories,
+		CheckDestroy:      acceptance.TestAccCheckAbrhaVmDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccCheckAbrhaVmConfig_NetworkPortSpeed(name),
+				Check: resource.ComposeTestCheckFunc(
+					acceptance.TestAccCheckAbrhaVmExists("abrha_vm.foobar", &vm),
+					resource.TestCheckResourceAttr(
+						"abrha_vm.foobar", "network_port_speed", "1g"),
+				),
+			},
+		},
+	})
+}
+
 func TestAccAbrhaVm_Monitoring(t *testing.T) {
 	var vm goApiAbrha.Vm
 	name := acceptance.RandomTestName()
@@ -1069,6 +1090,18 @@ resource "abrha_vm" "foobar" {
   vpc_uuid = abrha_vpc.foobar.id
 }
 `, acceptance.RandomTestName(), name, defaultSize, defaultImage)
+}
+
+func testAccCheckAbrhaVmConfig_NetworkPortSpeed(name string) string {
+	return fmt.Sprintf(`
+resource "abrha_vm" "foobar" {
+  name               = "%s"
+  size               = "%s"
+  image              = "%s"
+  region             = "nyc3"
+  network_port_speed = "1g"
+}
+ `, name, defaultSize, defaultImage)
 }
 
 func testAccCheckAbrhaVmConfig_Monitoring(name string) string {

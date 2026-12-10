@@ -263,6 +263,17 @@ func ResourceAbrhaVm() *schema.Resource {
 				Computed:     true,
 				ValidateFunc: validation.NoZeroValues,
 			},
+
+			"network_port_speed": {
+				Type:     schema.TypeString,
+				Optional: true,
+				ForceNew: true,
+				Computed: true,
+				ValidateFunc: validation.StringInSlice([]string{
+					"1g",
+					"10g",
+				}, false),
+			},
 		},
 
 		CustomizeDiff: customdiff.All(
@@ -358,6 +369,10 @@ func resourceAbrhaVmCreate(ctx context.Context, d *schema.ResourceData, meta int
 
 	if attr, ok := d.GetOk("vpc_uuid"); ok {
 		opts.VPCUUID = attr.(string)
+	}
+
+	if attr, ok := d.GetOk("network_port_speed"); ok {
+		opts.NetworkPortSpeed = attr.(string)
 	}
 
 	// Get configured ssh_keys
@@ -466,6 +481,7 @@ func setVmAttributes(d *schema.ResourceData, vm *goApiAbrha.Vm) error {
 	d.Set("locked", vm.Locked)
 	d.Set("created_at", vm.Created)
 	d.Set("vpc_uuid", vm.VPCUUID)
+	d.Set("network_port_speed", vm.NetworkPortSpeed)
 
 	d.Set("ipv4_address", FindIPv4AddrByType(vm, "public"))
 	d.Set("ipv4_address_private", FindIPv4AddrByType(vm, "private"))

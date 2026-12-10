@@ -56,7 +56,7 @@ The following arguments are supported:
   environment variable).
 * `api_endpoint` - (Optional) This can be used to override the base URL for
   Abrha API requests (Defaults to the value of the `ABRHA_API_URL`
-  environment variable or `https://my.abrha.net/cserver/api` if unset).
+  environment variable or `https://my.parspack.com/cserver/` if unset).
 * `requests_per_second` - (Optional) This can be used to enable throttling, overriding the limit
   of API calls per second to avoid rate limit errors, can be disabled by setting the value
   to `0.0` (Defaults to the value of the `ABRHA_REQUESTS_PER_SECOND` environment

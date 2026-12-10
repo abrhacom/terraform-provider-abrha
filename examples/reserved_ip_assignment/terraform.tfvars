@@ -1,2 +1,2 @@
-api_endpoint = "https://my.abrha.net/cserver/api"
+api_endpoint = "https://my.parspack.com/cserver/"
 token = ""

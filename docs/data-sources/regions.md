@@ -51,7 +51,7 @@ data "abrha_regions" "available" {
 `filter` supports the following arguments:
 
 * `key` - (Required) Filter the regions by this key. This may be one of `slug`,
-  `name`, `available`, or `sizes`.
+  `name`, `available`, `sizes`, or `network_port_speed`.
 
 * `values` - (Required) A list of values to match against the `key` field. Only retrieves regions
   where the `key` field takes on one or more of the values provided here.
@@ -67,7 +67,7 @@ data "abrha_regions" "available" {
 `sort` supports the following arguments:
 
 * `key` - (Required) Sort the regions by this key. This may be one of `slug`,
-  `name`, or `available`.
+  `name`, `available`, or `network_port_speed`.
 * `direction` - (Required) The sort direction. This may be either `asc` or `desc`.
 
 ## Attributes Reference
@@ -77,3 +77,5 @@ data "abrha_regions" "available" {
   - `name` - The display name of the region.
   - `available` - A boolean value that represents whether new Vms can be created in this region.
   - `sizes` - A set of identifying slugs for the Vm sizes available in this region.
+  - `features` - A set of features available in this region.
+  - `network_port_speed` - The network port speed supported in this region. Valid values are `1g`, `10g`, and `1g_10g`.

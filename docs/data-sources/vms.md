@@ -60,7 +60,7 @@ data "abrha_vms" "small-with-backups" {
 
 * `key` - (Required) Filter the Vms by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
   `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
-  `memory`, `name`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
+  `memory`, `name`, `network_port_speed`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
   `status`, `vcpus`, `volume_ids`, or `vpc_uuid`.
 
 * `values` - (Required) A list of values to match against the `key` field. Only retrieves Vms
@@ -78,7 +78,7 @@ data "abrha_vms" "small-with-backups" {
 
 * `key` - (Required) Sort the Vms by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
   `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
-  `memory`, `name`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
+  `memory`, `name`, `network_port_speed`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
   `status`, `vcpus`, or `vpc_uuid`.
 
 * `direction` - (Required) The sort direction. This may be either `asc` or `desc`.
@@ -106,3 +106,4 @@ data "abrha_vms" "small-with-backups" {
   - `ipv6` - Whether IPv6 is enabled.
   - `private_networking` - Whether private networks are enabled.
   - `vpc_uuid` - The ID of the VPC where the Vm is located.
+  - `network_port_speed` - The network port speed of the Vm. Valid values are `1g` and `10g`. Defaults to `1g`.

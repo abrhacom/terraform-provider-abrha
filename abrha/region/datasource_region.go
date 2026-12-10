@@ -38,6 +38,11 @@ func DataSourceAbrhaRegion() *schema.Resource {
 				Type:     schema.TypeBool,
 				Computed: true,
 			},
+			"network_port_speed": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "The network port speed supported in this region. Valid values are 1g, 10g, and 1g_10g.",
+			},
 		},
 	}
 }

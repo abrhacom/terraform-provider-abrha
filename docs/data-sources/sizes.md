@@ -88,7 +88,7 @@ The following arguments are supported:
 
 * `key` - (Required) Filter the sizes by this key. This may be one of `slug`,
   `regions`, `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`,
-  `price_hourly`, or `available`.
+  `price_hourly`, `available`, or `network_port_speed`.
 * `values` - (Required) Only retrieves sizes which keys has value that matches
   one of the values provided here.
 * `match_by` - (Optional) One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
@@ -102,7 +102,8 @@ The following arguments are supported:
 `sort` supports the following arguments:
 
 * `key` - (Required) Sort the sizes by this key. This may be one of `slug`,
-  `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`, or `price_hourly`.
+  `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`, `price_hourly`,
+  or `network_port_speed`.
 * `direction` - (Required) The sort direction. This may be either `asc` or `desc`.
 
 
@@ -119,3 +120,4 @@ The following attributes are exported:
 * `vcpus` - The number of CPUs allocated to Vms of this size.
 * `disk` - The amount of disk space set aside for Vms of this size. The value is measured in gigabytes.
 * `regions` - List of region slugs where Vms can be created in this size.
+* `network_port_speed` - The network port speed of Vms created with this size. Valid values are `1g`, `10g`, and `1g_10g`.

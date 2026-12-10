@@ -52,7 +52,7 @@ func Provider() *schema.Provider {
 			"api_endpoint": {
 				Type:        schema.TypeString,
 				Required:    true,
-				DefaultFunc: schema.EnvDefaultFunc("ABRHA_API_URL", "https://my.abrha.net/cserver/api"),
+				DefaultFunc: schema.EnvDefaultFunc("ABRHA_API_URL", "https://my.parspack.com/cserver/"),
 				Description: "The URL to use for the Abrha API.",
 			},
 			"spaces_endpoint": {

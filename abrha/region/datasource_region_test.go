@@ -26,6 +26,7 @@ data "abrha_region" "lon1" {
 					resource.TestCheckResourceAttrSet("data.abrha_region.lon1", "available"),
 					resource.TestCheckResourceAttrSet("data.abrha_region.lon1", "sizes.#"),
 					resource.TestCheckResourceAttrSet("data.abrha_region.lon1", "features.#"),
+					resource.TestMatchResourceAttr("data.abrha_region.lon1", "network_port_speed", regexp.MustCompile(`^(1g|10g|1g_10g)$`)),
 				),
 			},
 		},
