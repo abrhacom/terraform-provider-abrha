@@ -1,7 +1,7 @@
 module github.com/abrhacom/terraform-provider-abrha
 
 require (
-	github.com/abrhacom/go-api-abrha v1.0.0
+	github.com/abrhacom/go-api-abrha v1.2.1
 	github.com/aws/aws-sdk-go v1.42.18
 	github.com/hashicorp/awspolicyequivalence v1.5.0
 	github.com/hashicorp/go-cty v1.4.1-0.20200414143053-d3edf31b6320

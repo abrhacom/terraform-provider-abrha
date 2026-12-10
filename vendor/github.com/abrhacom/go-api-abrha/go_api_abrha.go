@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	libraryVersion = "1.0.0"
+	libraryVersion = "1.2.0"
 	defaultBaseURL = "https://my.parspack.com/cserver/"
 	userAgent      = "go-api-abrha/" + libraryVersion
 	mediaType      = "application/json"
