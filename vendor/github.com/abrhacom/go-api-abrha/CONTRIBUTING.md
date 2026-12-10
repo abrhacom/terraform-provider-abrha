@@ -61,7 +61,7 @@ go get -u github.com/parspack/github-changelog-generator
 github-changelog-generator -org parspack -repo goApiAbrha
 ```
 
-2. Update the `libraryVersion` number in `goApiAbrha.go`.
+2. Update the `libraryVersion` number in `go_api_abrha.go`.
 3. Make a pull request with these changes.  This PR should be separate from the PR containing the goApiAbrha changes.
 4. Once the pull request has been merged, [draft a new release](https://github.com/abrhacom/go-api-abrha/releases/new).
 5. Update the `Tag version` and `Release title` field with the new goApiAbrha version.  Be sure the version has a `v` prefixed in both places. Ex `v1.8.0`.
